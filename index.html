@@ -296,15 +296,15 @@ body.has-tray .fab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 <p class="no-result" id="nores">เพลงนี้ยังไม่มีใน List</p>
 <div class="nofound" id="nofound">
 <p class="nf-title" id="nfTitle"></p>
-<p class="nf-sub">ถ้าอยากเล่นเพลงนี้ ครูแฟ้มสั่งทำให้ได้ครับ <span style="white-space:nowrap">มี 2 แบบ</span></p>
+<p class="nf-sub">ถ้าอยากเล่นเพลงนี้ <span style="white-space:nowrap">สามารถสั่งทำได้ 2 แบบ</span></p>
 <div class="nf-offers">
 <div class="nf-offer">
-<h4>คอร์สเรียน + โน้ต</h4>
+<h4>คอร์สเรียน + โน้ต <span style="white-space:nowrap">(แนะนำสำหรับมือใหม่)</span></h4>
 <p class="nf-price">เริ่มต้น ฿3,000 · ใช้เวลาทำ 7–10 วัน</p>
 <ul>
 <li>คลิปสอนละเอียด แยกทีละท่อน ทีละมือ ตลอดทั้งเพลง</li>
 <li>โน้ต 2 แบบ: โน้ตบรรทัด 5 เส้นมาตรฐาน และ Letter Name (มีชื่อตัวโน้ต C D E กำกับ)</li>
-<li>เล่น 2 มือ พร้อมคอร์ด</li>
+<li>โน้ต 2 มือพร้อมคอร์ด</li>
 </ul>
 </div>
 <div class="nf-offer">
@@ -312,7 +312,7 @@ body.has-tray .fab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 <p class="nf-price">เริ่มต้น ฿500 · ใช้เวลาทำ 2–3 วัน</p>
 <ul>
 <li>โน้ต 2 แบบเหมือนในคอร์ส: โน้ตบรรทัด 5 เส้นมาตรฐาน และ Letter Name</li>
-<li>เล่น 2 มือ พร้อมคอร์ด</li>
+<li>โน้ต 2 มือพร้อมคอร์ด</li>
 </ul>
 </div>
 <div class="nf-offer nf-lv">
@@ -551,6 +551,7 @@ function render(){
   $('nores').style.display = (!list.length && !showNF) ? 'block' : 'none';
   $('nores').textContent = (raw && !m && SONGS.some(hit)) ? 'ไม่พบเพลงในตัวกรองนี้ ลองกด “ทุกระดับ” หรือ “ทั้งหมด” ดูนะครับ' : 'เพลงนี้ยังไม่มีใน List';
   $('nofound').style.display = showNF ? 'block' : 'none';
+  ['.steps','#lvf','#filters'].forEach(sel => { const el = document.querySelector(sel); if (el) el.style.display = showNF ? 'none' : ''; });
   if (showNF && raw !== nfRaw) { nfRaw = raw; $('nfTitle').textContent = 'ยังไม่มีเพลง “' + raw + '” ในคลังครับ'; $('rqSong').value = raw; $('rqErr').textContent = ''; nfUpdate(); }
 }
 let nfRaw = null;
