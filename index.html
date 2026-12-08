@@ -7,15 +7,9 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Sarabun',Georgia,sans-serif;background:#F6F4F0;color:#1D2B46}
-header{background:#1D2B46;color:#fff;padding:40px 20px 28px;text-align:center}
+header{background:#1D2B46;color:#fff;padding:40px 20px 64px;text-align:center}
 header h1{font-size:clamp(1.8em,6vw,2.6em);letter-spacing:3px;margin-bottom:8px}
 header p{font-size:clamp(0.9em,3vw,1.05em);color:#D6E1EC}
-.search-wrap{max-width:580px;margin:28px auto 0;padding:0 16px}
-.search-wrap label{display:block;text-align:center;font-size:0.95em;color:#666;margin-bottom:8px}
-.search-box{position:relative}
-.search-box svg.ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#aaa;pointer-events:none}
-#q{width:100%;padding:13px 16px 13px 44px;font-size:1em;border:2px solid #D9D5CC;border-radius:30px;background:#fff;color:#1D2B46;outline:none;transition:border-color .2s;-webkit-appearance:none}
-#q:focus{border-color:#2E5A80}
 #smsg{text-align:center;margin-top:10px;font-size:0.9em;min-height:20px}
 .smsg-found{color:#2e7d32}
 .levels{max-width:700px;margin:32px auto 0;padding:0 16px}
@@ -166,6 +160,58 @@ body.has-tray{padding-bottom:84px}
 .lg__copy.done{background:#2E5A80;color:#fff}
 .lg__close{display:block;margin:.8rem auto 0;min-height:40px;padding:.3em 1.2em;border:0;background:none;color:inherit;opacity:.7;font:600 .95rem inherit;font-family:inherit;cursor:pointer;text-decoration:underline}
 .lg[hidden]{display:none}
+/* ===== ช่องค้นหา (ย้ายขึ้นบนสุด) ===== */
+.search-hero{max-width:660px;margin:-38px auto 0;padding:0 14px;position:relative;z-index:2;scroll-margin-top:12px}
+.search-card{background:#fff;border:1.5px solid #C99532;border-radius:22px;padding:16px 14px 14px;box-shadow:0 10px 28px rgba(29,43,70,.18)}
+.search-card label{display:block;text-align:center;font-weight:700;font-size:1.12em;line-height:1.5;color:#1D2B46}
+.search-card .sub{display:block;text-align:center;font-size:.85em;color:#777;margin:1px 0 10px;line-height:1.5}
+.search-row{display:flex;gap:8px;align-items:stretch}
+.search-box{position:relative;flex:1;min-width:0}
+.search-box svg.ico{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#C99532;pointer-events:none}
+#q{width:100%;min-height:54px;padding:12px 14px 12px 46px;font-size:1.05em;font-family:inherit;border:2.5px solid #C99532;border-radius:30px;background:#fff;color:#1D2B46;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+#q::placeholder{color:#8a8f9c;opacity:1}
+#q:focus{border-color:#2E5A80;box-shadow:0 0 0 4px rgba(46,90,128,.18)}
+.sbtn{flex:none;min-height:54px;padding:0 20px;border:0;border-radius:30px;background:#2E5A80;color:#fff;font-family:inherit;font-weight:700;font-size:1em;cursor:pointer;white-space:nowrap}
+.sbtn:hover{background:#1D2B46}
+.qchips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
+.qchip{border:1.5px solid #E3D3A8;background:#FFF9EA;color:#1D2B46;border-radius:20px;padding:7px 13px;min-height:36px;font-family:inherit;font-size:.86em;cursor:pointer;line-height:1.4}
+.qchip:hover{background:#F2D48A;border-color:#C99532}
+.search-card #smsg{margin-top:8px;min-height:0}
+.search-card #smsg:empty{display:none}
+.fab{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;display:none;align-items:center;gap:7px;border:0;border-radius:26px;padding:0 18px;min-height:48px;background:#2E5A80;color:#fff;font-family:inherit;font-weight:700;font-size:.95em;cursor:pointer;box-shadow:0 6px 18px rgba(29,43,70,.35)}
+.fab svg{flex:none}
+@media(max-width:700px){.fab.show{display:inline-flex}}
+body.has-tray .fab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+/* ===== ค้นไม่เจอ: สั่งทำเพลง + ขอเพลง ===== */
+.nofound{display:none;max-width:700px;margin:6px auto 0;background:#fff;border:1.5px solid #C99532;border-radius:16px;padding:18px 16px;color:#1D2B46;text-align:left}
+.nf-title{font-size:1.12em;font-weight:700;line-height:1.5;word-break:break-word}
+.nf-sub{font-size:.92em;color:#555;line-height:1.7;margin:2px 0 12px}
+.nf-offers{display:grid;gap:10px;margin-bottom:14px}
+.nf-offer{background:#FBFAF7;border:1px solid #E3E0D8;border-radius:12px;padding:12px 14px}
+.nf-offer h4{font-size:1em;line-height:1.5;margin-bottom:2px}
+.nf-price{font-size:.9em;color:#2E5A80;font-weight:700;margin-bottom:6px}
+.nf-offer ul{list-style:none;display:grid;gap:3px}
+.nf-offer li{position:relative;padding-left:20px;font-size:.88em;color:#555;line-height:1.65}
+.nf-offer li::before{content:"✓";position:absolute;left:0;color:#2E5A80;font-weight:700}
+.nf-lv h4{font-size:.95em;margin-bottom:8px}
+.nf-lvb{display:flex;gap:7px;flex-wrap:wrap}
+.nf-lvb button{border:1.5px solid #D9D5CC;background:#fff;color:#1D2B46;border-radius:20px;padding:8px 14px;min-height:40px;font-family:inherit;font-size:.88em;cursor:pointer;line-height:1.4}
+.nf-lvb button.on{background:#2E5A80;border-color:#2E5A80;color:#fff}
+.nf-lvp{margin-top:8px;font-size:.9em;color:#1D2B46;line-height:1.7;min-height:1.7em}
+.nf-note{font-size:.88em;color:#555;line-height:1.7;margin:12px 0}
+.nofound .line-btn{display:block;text-align:center}
+.nf-or{display:flex;align-items:center;gap:10px;margin:18px 0 10px;font-size:.86em;color:#888}
+.nf-or::before,.nf-or::after{content:"";flex:1;height:1px;background:#E3E0D8}
+.rq-t{font-weight:700;font-size:1em;margin-bottom:8px;line-height:1.5}
+.rq-f{display:block;margin-bottom:10px}
+.rq-f span{display:block;font-size:.85em;color:#555;margin-bottom:3px;line-height:1.5}
+.rq-f small{color:#999}
+.rq-f input{width:100%;min-height:46px;padding:10px 14px;font-size:1em;font-family:inherit;border:1.5px solid #D9D5CC;border-radius:12px;background:#fff;color:#1D2B46;outline:none;-webkit-appearance:none;appearance:none}
+.rq-f input:focus{border-color:#2E5A80;box-shadow:0 0 0 3px rgba(46,90,128,.15)}
+.rq-err{color:#c0392b;font-size:.88em;min-height:1.4em;margin-bottom:6px;line-height:1.5}
+.rq-hint{font-size:.8em;color:#888;text-align:center;margin-top:8px;line-height:1.6}
+#rqBtn:disabled{opacity:.6;cursor:default}
+@media (prefers-reduced-motion:reduce){#q{transition:none}}
 </style>
 </head>
 <body>
@@ -173,6 +219,30 @@ body.has-tray{padding-bottom:84px}
 <h1>Piano Collection</h1>
 <p>เลือกเรียนเพลงที่ชอบได้ด้วยตัวเอง</p>
 </header>
+
+<div class="search-hero" id="searchHero">
+<form class="search-card" id="sform" role="search" autocomplete="off">
+<label for="q">ค้นหาเพลงที่อยากเล่น</label>
+<span class="sub">พิมพ์ชื่อเพลง ศิลปิน หรือรหัส PC</span>
+<div class="search-row">
+<div class="search-box">
+<svg class="ico" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+<input type="search" id="q" placeholder="ลอง “รักแรกพบ”" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"/>
+</div>
+<button class="sbtn" type="submit">ค้นหา</button>
+</div>
+<div class="qchips" id="qchips">
+<button type="button" class="qchip" data-q="รักแรกพบ">รักแรกพบ</button>
+<button type="button" class="qchip" data-q="River Flows in You">River Flows in You</button>
+<button type="button" class="qchip" data-q="Canon in C">Canon in C</button>
+<button type="button" class="qchip" data-q="ออเจ้าเอย">ออเจ้าเอย</button>
+<button type="button" class="qchip" data-q="พระจันทร์แทนใจ">พระจันทร์แทนใจ</button>
+<button type="button" class="qchip" data-q="น้ำเซาะทราย">น้ำเซาะทราย</button>
+</div>
+<p id="smsg" aria-live="polite"></p>
+</form>
+</div>
+
 
 <section class="preview">
 <h2>ตัวอย่างการเรียนในคอร์ส Piano Collection</h2>
@@ -203,14 +273,6 @@ body.has-tray{padding-bottom:84px}
 </div>
 </section>
 
-<div class="search-wrap">
-<label for="q">ค้นหาเพลง: ชื่อเพลง ศิลปิน หรือรหัส PC</label>
-<div class="search-box">
-<svg class="ico" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-<input type="text" id="q" placeholder="พิมพ์ชื่อเพลง ศิลปิน หรือรหัส PC" autocomplete="off" autocorrect="off" spellcheck="false"/>
-</div>
-<p id="smsg"></p>
-</div>
 
 <section class="levels">
 <h2>ระดับความยากของเพลง — Piano Folder</h2>
@@ -232,7 +294,50 @@ body.has-tray{padding-bottom:84px}
 <div class="filters" id="filters"></div>
 <div class="grid" id="grid"></div>
 <p class="no-result" id="nores">เพลงนี้ยังไม่มีใน List</p>
-<p style="text-align:center;display:none" id="reqWrap"><a class="ghost-btn" id="requestBtn" href="#" data-step3="">ขอเพลงนี้ทาง LINE</a></p>
+<div class="nofound" id="nofound">
+<p class="nf-title" id="nfTitle"></p>
+<p class="nf-sub">ถ้าอยากเล่นเพลงนี้ ครูแฟ้มสั่งทำให้ได้ครับ <span style="white-space:nowrap">มี 2 แบบ</span></p>
+<div class="nf-offers">
+<div class="nf-offer">
+<h4>คอร์สเรียน + โน้ต</h4>
+<p class="nf-price">เริ่มต้น ฿3,000 · ใช้เวลาทำ 7–10 วัน</p>
+<ul>
+<li>คลิปสอนละเอียด แยกทีละท่อน ทีละมือ ตลอดทั้งเพลง</li>
+<li>โน้ต 2 แบบ: โน้ตบรรทัด 5 เส้นมาตรฐาน และ Letter Name (มีชื่อตัวโน้ต C D E กำกับ)</li>
+<li>เล่น 2 มือ พร้อมคอร์ด</li>
+</ul>
+</div>
+<div class="nf-offer">
+<h4>สั่งทำเฉพาะโน้ต</h4>
+<p class="nf-price">เริ่มต้น ฿500 · ใช้เวลาทำ 2–3 วัน</p>
+<ul>
+<li>โน้ต 2 แบบเหมือนในคอร์ส: โน้ตบรรทัด 5 เส้นมาตรฐาน และ Letter Name</li>
+<li>เล่น 2 มือ พร้อมคอร์ด</li>
+</ul>
+</div>
+<div class="nf-offer nf-lv">
+<h4>เลือกความยากได้ (ราคาคอร์ส + โน้ต)</h4>
+<div class="nf-lvb" id="nfLvb">
+<button type="button" data-k="easy">ง่าย (Lv.1–2)</button>
+<button type="button" data-k="mid">กลาง (Lv.3–3.5)</button>
+<button type="button" data-k="hard">ยาก (Lv.4 ขึ้นไป)</button>
+</div>
+<p class="nf-lvp" id="nfLvp" aria-live="polite">แตะเลือกระดับเพื่อดูราคา ไม่แน่ใจว่าเพลงอยู่ระดับไหน ถามครูได้ครับ</p>
+</div>
+</div>
+<p class="nf-note">สั่งทำต้องคุยกันใน LINE ก่อนสั่งครับ ปรึกษาครูแฟ้มก่อนได้เลย ยังไม่ต้องตัดสินใจตอนนี้</p>
+<a class="line-btn" id="nfLine" href="#" data-step3="">ทักครูใน LINE เรื่องเพลงนี้</a>
+<div class="nf-or">หรือแค่อยากให้ครูเพิ่มเพลงนี้ในคลัง</div>
+<form id="rqForm" novalidate>
+<p class="rq-t">ขอเพลงนี้</p>
+<label class="rq-f"><span>ชื่อเพลง</span><input id="rqSong" type="text" maxlength="120" autocomplete="off"/></label>
+<label class="rq-f"><span>ศิลปิน หรือเวอร์ชันที่อยากได้ <small>(ไม่ใส่ก็ได้)</small></span><input id="rqArtist" type="text" maxlength="120" autocomplete="off"/></label>
+<label class="rq-f"><span>ชื่อ LINE ของคุณ (ชื่อที่ขึ้นตอนแชท)</span><input id="rqLine" type="text" maxlength="80" autocomplete="off"/></label>
+<p class="rq-err" id="rqErr" role="alert"></p>
+<button class="pbtn" id="rqBtn" type="submit">ขอเพลงนี้ทาง LINE</button>
+<p class="rq-hint">กดแล้ว LINE จะเปิดพร้อมข้อความ แค่กดส่งครับ</p>
+</form>
+</div>
 </section>
 
 <section class="series">
@@ -281,6 +386,8 @@ body.has-tray{padding-bottom:84px}
 </div>
 </div>
 
+<button type="button" class="fab" id="fab" aria-label="กลับไปค้นหาเพลง"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>ค้นหาเพลง</button>
+
 <div class="tray" id="tray" aria-live="polite">
 <div class="tray-in">
 <div class="tray-sum"><b id="traySum"></b><small id="trayHint"></small></div>
@@ -301,6 +408,14 @@ const PAY = {                               // ข้อมูลโอนเง
 const ORDER_HEAD = 'สมัคร Piano Collection'; // บรรทัดแรกของข้อความที่นักเรียนส่งมาใน LINE
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTCWW1n3zG4sQRxEgOSTd1ssqgPI_hKNsvOjmRAEXAoRXYymoRiUm_O6BylGWU376YF9jFMuUgs_sRj/pub?gid=702304224&single=true&output=csv'; // ลิงก์ CSV จาก Google Sheet (File > Share > Publish to web) — ว่างไว้ = ใช้รายการเพลงสำรองด้านล่าง
 const PRICE = {1:490, 2:980, 3:1290, 4:1780, 5:1990}; // 2 = 490×2 · 4 = 1,290+490
+/* ขอเพลง: ส่งเข้า Google Form "ขอเพลง — Piano Collection" (คำตอบเข้า Google Sheet) แล้วเปิด LINE พร้อมข้อความ */
+const REQ_FORM = {
+  url:   'https://docs.google.com/forms/d/e/1FAIpQLScl2hUsO0nVh-YL4tladayax3szV6Yv7Mvu5TgZaHdI0x-2Ww/formResponse',
+  song:  'entry.1792507147',   // ชื่อเพลง
+  artist:'entry.1243854559',   // ศิลปิน หรือเวอร์ชัน
+  line:  'entry.1925235650',   // ชื่อ LINE
+  from:  'entry.1213383741'    // มาจาก (ใส่ให้อัตโนมัติ)
+};
 const SRC_NAME = {'2hands':'หนังสือ ปลดล็อกเปียโน 2 มือ', 'book1':'หนังสือ รู้งี้...เล่นเปียโนได้นานแล้ว'};
 /* ===== รายการเพลงสำรอง: ใช้เมื่อโหลดจาก Google Sheet ไม่ได้ (หน้าเว็บจะอ่านจาก Sheet เป็นหลัก) ===== */
 const SONGS = [
@@ -419,9 +534,9 @@ function render(){
   chips();
   const raw = $('q').value.trim(), t = raw.toLowerCase();
   const m = t.match(/lv\.?\s*(\d)/);
-  const list = SONGS.filter(s => (!lvF || band(s.lv) === lvF) && (catF==='all' || s.c===catF) &&
-    (!t || (m ? band(s.lv) === +m[1] : (s.n+' '+s.a+' '+s.id+' '+s.c).toLowerCase().includes(t))));
-  const lvl = document.querySelector('.levels'); if (lvl) lvl.style.display = raw ? 'none' : '';
+  const hit = s => !t || (m ? band(s.lv) === +m[1] : (s.n+' '+s.a+' '+s.id+' '+s.c).toLowerCase().includes(t));
+  const list = SONGS.filter(s => (!lvF || band(s.lv) === lvF) && (catF==='all' || s.c===catF) && hit(s));
+  ['.levels','.preview','.pack'].forEach(sel => { const el = document.querySelector(sel); if (el) el.style.display = raw ? 'none' : ''; });
   $('smsg').textContent = raw && list.length ? 'พบ ' + list.length + ' เพลง' : ''; $('smsg').className = raw && list.length ? 'smsg-found' : '';
   $('ltitle').textContent = (lvF || catF!=='all' || raw) ? 'พบ ' + list.length + ' เพลง' : 'รายการเพลงทั้งหมด (' + SONGS.length + ' เพลง)';
   $('grid').innerHTML = list.map(s => {
@@ -432,10 +547,13 @@ function render(){
       '<button class="btn-buy" type="button" data-act="buy">' + BS + ' สมัครเพลงนี้ ฿490</button>' +
       '<button class="btn-pack" type="button" data-act="pick">' + (on ? '✓ ในตะกร้าแล้ว' : '+ เพิ่มลงตะกร้า') + '</button></div></div>';
   }).join('');
-  $('nores').style.display = list.length ? 'none' : 'block';
-  $('reqWrap').style.display = list.length ? 'none' : 'block';
-  $('requestBtn').href = lineMsg('อยากขอเพลง: ' + raw + srcLine);
+  const showNF = !list.length && !!raw && !m && !SONGS.some(hit); // ไม่มีเพลงนี้ในคลังจริงๆ (ไม่ใช่แค่โดนตัวกรองซ่อน)
+  $('nores').style.display = (!list.length && !showNF) ? 'block' : 'none';
+  $('nores').textContent = (raw && !m && SONGS.some(hit)) ? 'ไม่พบเพลงในตัวกรองนี้ ลองกด “ทุกระดับ” หรือ “ทั้งหมด” ดูนะครับ' : 'เพลงนี้ยังไม่มีใน List';
+  $('nofound').style.display = showNF ? 'block' : 'none';
+  if (showNF && raw !== nfRaw) { nfRaw = raw; $('nfTitle').textContent = 'ยังไม่มีเพลง “' + raw + '” ในคลังครับ'; $('rqSong').value = raw; $('rqErr').textContent = ''; nfUpdate(); }
 }
+let nfRaw = null;
 $('grid').onclick = e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const id = b.closest('.scard').dataset.id;
@@ -536,6 +654,59 @@ document.querySelectorAll('.levels .yt-link').forEach(a => {
 });
 $('grid').addEventListener('click', () => { document.querySelector('#vModal .mgo').style.display = ''; }, true);
 $('q').addEventListener('input', render);
+/* ===== ช่องค้นหา: ค้นหา / ชิป / ปุ่มลอยบนมือถือ / placeholder หมุน ===== */
+const heroEl = $('searchHero');
+const goSearch = () => { heroEl.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth', block:'start'}); };
+$('sform').onsubmit = e => { e.preventDefault(); render(); $('q').blur(); goSearch(); };
+$('qchips').onclick = e => { const b = e.target.closest('[data-q]'); if (!b) return; $('q').value = b.dataset.q; render(); goSearch(); };
+(function(){
+  const PH = ['ลอง “รักแรกพบ”','ลอง “Canon in C”','ลอง “ออเจ้าเอย”','ลอง “น้ำเซาะทราย”','ลอง “พระจันทร์แทนใจ”','ลอง “River Flows in You”'];
+  let i = 0;
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches) setInterval(() => {
+    const q = $('q'); if (document.activeElement === q || q.value) return;
+    i = (i + 1) % PH.length; q.placeholder = PH[i];
+  }, 2800);
+  const fab = $('fab');
+  const setFab = visible => fab.classList.toggle('show', !visible);
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => setFab(es[0].isIntersecting)).observe(heroEl);
+  fab.onclick = () => { goSearch(); setTimeout(() => $('q').focus({preventScroll:true}), 450); };
+})();
+
+/* ===== ค้นไม่เจอ: เลือกความยาก + ทักไลน์ + ขอเพลง ===== */
+const NF_LV = {
+  easy: {name:'ง่าย (Lv.1–2)',    txt:'ง่าย (Lv.1–2): คอร์ส + โน้ต ฿3,000'},
+  mid:  {name:'กลาง (Lv.3–3.5)',  txt:'กลาง (Lv.3–3.5): คอร์ส + โน้ต ฿3,000–3,500'},
+  hard: {name:'ยาก (Lv.4 ขึ้นไป)', txt:'ยาก (Lv.4 ขึ้นไป): คอร์ส + โน้ต ฿4,500 ขึ้นไป · เพลงยากอาจใช้เวลามากกว่าที่ระบุ'}
+};
+let nfLv = '';
+function nfUpdate(){
+  document.querySelectorAll('#nfLvb button').forEach(b => b.classList.toggle('on', b.dataset.k === nfLv));
+  $('nfLvp').textContent = nfLv ? NF_LV[nfLv].txt : 'แตะเลือกระดับเพื่อดูราคา ไม่แน่ใจว่าเพลงอยู่ระดับไหน ถามครูได้ครับ';
+  $('nfLine').href = lineMsg('สนใจสั่งทำเพลง: ' + (nfRaw || '') + (nfLv ? '\nระดับที่สนใจ: ' + NF_LV[nfLv].name : '') + '\nจากหน้า Piano Collection');
+}
+$('nfLvb').onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; nfLv = (nfLv === b.dataset.k) ? '' : b.dataset.k; nfUpdate(); };
+nfUpdate();
+
+$('rqForm').onsubmit = async e => {
+  e.preventDefault();
+  const song = $('rqSong').value.trim(), artist = $('rqArtist').value.trim(), nick = $('rqLine').value.trim();
+  const err = (msg, el) => { $('rqErr').textContent = msg; el.focus(); };
+  if (!song) return err('ใส่ชื่อเพลงก่อนนะครับ', $('rqSong'));
+  if (!nick) return err('ใส่ชื่อ LINE ด้วยนะครับ ครูจะได้หาแชทเจอ', $('rqLine'));
+  $('rqErr').textContent = '';
+  const btn = $('rqBtn'); btn.disabled = true; btn.textContent = 'กำลังส่ง…';
+  const body = new URLSearchParams();
+  body.set(REQ_FORM.song, song); body.set(REQ_FORM.artist, artist); body.set(REQ_FORM.line, nick);
+  body.set(REQ_FORM.from, 'Piano Collection' + (src ? ' (' + (SRC_NAME[src] || src) + ')' : ''));
+  try { // ส่งเข้า Google Form (ตอบกลับอ่านไม่ได้เพราะ no-cors) รอไม่เกิน 2.5 วินาที แล้วเปิด LINE ต่อเสมอ
+    await Promise.race([fetch(REQ_FORM.url, {method:'POST', mode:'no-cors', body, keepalive:true}), new Promise(r => setTimeout(r, 2500))]);
+  } catch (_) {}
+  const msg = 'ขอเพลง: ' + song + (artist ? '\nศิลปิน: ' + artist : '') + '\nจากหน้า Piano Collection';
+  const a = document.createElement('a'); a.href = lineMsg(msg); a.dataset.step3 = ''; a.style.display = 'none';
+  document.body.appendChild(a); a.click(); a.remove(); // มือถือ: เปิด LINE · คอม: ระบบ QR เดิมของหน้านี้จะขึ้นมา
+  btn.disabled = false; btn.textContent = 'ขอเพลงนี้ทาง LINE';
+};
+
 $('lineBtn').href = LINE_URL;
 $('seriesBtn').href = lineMsg('อยากดูชุดเพลง Piano Series' + srcLine);
 $('yr').textContent = new Date().getFullYear();
