@@ -212,9 +212,13 @@ body.has-tray .fab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .rq-hint{font-size:.8em;color:#888;text-align:center;margin-top:8px;line-height:1.6}
 #rqBtn:disabled{opacity:.6;cursor:default}
 @media (prefers-reduced-motion:reduce){#q{transition:none}}
+[data-ny][hidden],[data-ny-off][hidden]{display:none!important}
+.nybar{display:block;background:#FFF8E6;border-bottom:1px solid #F2D48A;color:#1D2B46;text-align:center;padding:10px 16px;font-size:.95em;line-height:1.6}
+.nybar b{color:#8A6A1F}.nybar span,.nyp span{white-space:nowrap}
 </style>
 </head>
 <body>
+<div class="nybar" data-ny hidden>🎁 <b>โปรปีใหม่ ถึง 4 ม.ค.</b> <span>เลือก 5 เพลง แถม 1 เพลง</span> <span><strong>฿1,790</strong> <s>ปกติ ฿2,480</s></span></div>
 <header>
 <h1>Piano Collection</h1>
 <p>เลือกเรียนเพลงที่ชอบได้ด้วยตัวเอง</p>
@@ -267,8 +271,10 @@ body.has-tray .fab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 <div class="ptiers">
 <div class="ptier"><b>฿490</b><span>1 เพลง</span></div>
 <div class="ptier"><b>฿1,290</b><span>3 เพลง</span><em>ประหยัด ฿180</em></div>
-<div class="ptier best"><b>฿1,990</b><span>5 เพลง</span><em>ประหยัด ฿460</em></div>
+<div class="ptier best" data-ny-off><b>฿1,990</b><span>5 เพลง</span><em>ประหยัด ฿460</em></div>
+<div class="ptier best" data-ny hidden><b>฿1,790</b><span>5 เพลง แถม 1</span><em>ประหยัด ฿690</em></div>
 </div>
+<p class="nyp" data-ny hidden>🎁 <span>โปรปีใหม่ ถึง 4 ม.ค.</span> <span>เลือกได้ 6 เพลง</span> <span>จ่าย ฿1,790 (ปกติ ฿2,480)</span> <span>ทุกคนใช้ได้ครับ</span></p>
 <button class="pbtn" type="button" data-goal="5">เริ่มเลือกเพลง</button>
 </div>
 </section>
@@ -407,7 +413,13 @@ const PAY = {                               // ข้อมูลโอนเง
 };
 const ORDER_HEAD = 'สมัคร Piano Collection'; // บรรทัดแรกของข้อความที่นักเรียนส่งมาใน LINE
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTCWW1n3zG4sQRxEgOSTd1ssqgPI_hKNsvOjmRAEXAoRXYymoRiUm_O6BylGWU376YF9jFMuUgs_sRj/pub?gid=702304224&single=true&output=csv'; // ลิงก์ CSV จาก Google Sheet (File > Share > Publish to web) — ว่างไว้ = ใช้รายการเพลงสำรองด้านล่าง
-const PRICE = {1:490, 2:980, 3:1290, 4:1780, 5:1990}; // 2 = 490×2 · 4 = 1,290+490
+const PRICE = {1:490, 2:980, 3:1290, 4:1780, 5:1990, 6:2480}; // 2 = 490×2 · 4 = 1,290+490 · 6 = 1,990+490
+/* โปรปีใหม่: 5 เพลง แถม 1 เพลง ฿1,790 ทุกคน · ตั้งเวลา หมดโปรแล้วกลับราคาปกติเอง */
+const NY = { start: '2026-12-26T00:00:00+07:00', end: '2027-01-04T23:59:59+07:00', price: 1790, name: 'โปรปีใหม่ 5 แถม 1' };
+const nyOn = () => Date.now() >= Date.parse(NY.start) && Date.now() <= Date.parse(NY.end);
+const isNY = n => nyOn() && n >= 5;
+const priceOf = n => isNY(n) ? NY.price : PRICE[n];
+const maxPick = () => nyOn() ? 6 : 5;
 /* ขอเพลง: ส่งเข้า Google Form "ขอเพลง — Piano Collection" (คำตอบเข้า Google Sheet) แล้วเปิด LINE พร้อมข้อความ */
 const REQ_FORM = {
   url:   'https://docs.google.com/forms/d/e/1FAIpQLScl2hUsO0nVh-YL4tladayax3szV6Yv7Mvu5TgZaHdI0x-2Ww/formResponse',
@@ -566,7 +578,7 @@ $('grid').onclick = e => {
 function toggle(id){
   const i = picked.indexOf(id);
   if (i > -1) picked.splice(i, 1);
-  else if (picked.length >= 5) { alert('ตะกร้าใส่ได้สูงสุด 5 เพลงครับ อยากได้มากกว่านี้ทักครูใน LINE ได้เลย'); return; }
+  else if (picked.length >= maxPick()) { alert('ตะกร้าใส่ได้สูงสุด ' + maxPick() + ' เพลงครับ อยากได้มากกว่านี้ทักครูใน LINE ได้เลย'); return; }
   else picked.push(id);
   render(); tray(); syncV();
 }
@@ -575,20 +587,35 @@ function tray(){
   const n = picked.length, show = n > 0 || goal > 0;
   $('tray').classList.toggle('show', show); document.body.classList.toggle('has-tray', show);
   if (!show) return;
-  const dots = '<span class="dots">' + [0,1,2,3,4].map(i => '<i class="' + (i < n ? 'f' : '') + '"></i>').join('') + '</span>';
+  const dots = '<span class="dots">' + [0,1,2,3,4,5].slice(0, Math.max(n, maxPick())).map(i => '<i class="' + (i < n ? 'f' : '') + '"></i>').join('') + '</span>';
   const HINT = {
     0: 'กด “+ เพิ่มลงตะกร้า” ใส่ได้สูงสุด 5 เพลง',
     1: 'เพิ่มอีก 2 เพลง รับราคาแพ็ก 3 เพลง ฿1,290',
     2: 'เพิ่มอีก 1 เพลง จ่ายเพิ่มแค่ ฿310 ได้ราคาแพ็ก 3 เพลง',
     3: 'ราคาแพ็กแล้ว · เพิ่มอีก 2 เพลง จ่ายเพิ่มแค่ ฿700',
     4: 'เพิ่มอีก 1 เพลง จ่ายเพิ่มแค่ ฿210 ได้แพ็ก 5 เพลง',
-    5: 'แพ็ก 5 เพลง คุ้มที่สุด ประหยัด ฿460'
+    5: 'แพ็ก 5 เพลง คุ้มที่สุด ประหยัด ฿460',
+    6: '5 เพลง ฿1,990 + 1 เพลง ฿490'
   };
-  $('traySum').innerHTML = 'ตะกร้า ' + n + '/5 เพลง' + (n ? ' · ' + fmt(PRICE[n]) : '') + dots;
+  if (nyOn()) Object.assign(HINT, {
+    0: 'โปรปีใหม่ เลือก 5 เพลง แถม 1 เพลง ฿1,790',
+    3: 'เพิ่มอีก 3 เพลง จ่ายเพิ่มแค่ ฿500 ได้โปร 5 แถม 1',
+    4: 'เพิ่มอีก 2 เพลง จ่ายเพิ่มแค่ ฿10 ได้โปร 5 แถม 1',
+    5: 'เลือกเพลงแถมได้อีก 1 เพลง ฟรี',
+    6: 'โปรปีใหม่ 5 แถม 1 ครบแล้ว ประหยัด ฿690'
+  });
+  $('traySum').innerHTML = 'ตะกร้า ' + n + '/' + Math.max(n, maxPick()) + ' เพลง' + (n ? ' · ' + fmt(priceOf(n)) : '') + dots;
   $('trayHint').textContent = HINT[n];
   $('trayBtn').textContent = n ? 'ชำระเงิน' : 'เลือกเพลง';
   $('trayBtn').onclick = n ? () => openPay(picked.slice()) : () => $('songs').scrollIntoView({behavior:'smooth'});
 }
+function drawNY(){
+  const on = nyOn();
+  document.querySelectorAll('[data-ny]').forEach(el => el.hidden = !on);
+  document.querySelectorAll('[data-ny-off]').forEach(el => el.hidden = on);
+  tray();
+}
+drawNY(); setInterval(drawNY, 60000);
 document.querySelectorAll('[data-goal]').forEach(b => b.onclick = () => {
   goal = 5;
   tray(); $('songs').scrollIntoView({behavior:'smooth'});
@@ -597,13 +624,14 @@ document.querySelectorAll('[data-goal]').forEach(b => b.onclick = () => {
 /* หน้าสรุปแพ็ก + วิธีโอน */
 function openPay(ids){
   const n = ids.length;
-  $('payTitle').textContent = (n === 3 || n === 5) ? 'สรุปแพ็ก ' + n + ' เพลง' : 'สมัครเรียน ' + n + ' เพลง';
+  const nyTag = isNY(n) ? '\n[' + NY.name + ']' + (n === 5 ? ' ยังไม่ได้เลือกเพลงแถม' : '') : '';
+  $('payTitle').textContent = isNY(n) ? (n === 6 ? 'โปรปีใหม่ 5 เพลง แถม 1 เพลง' : 'โปรปีใหม่ · เลือกเพลงแถมได้อีก 1 เพลง') : (n === 3 || n === 5) ? 'สรุปแพ็ก ' + n + ' เพลง' : 'สมัครเรียน ' + n + ' เพลง';
   $('payList').innerHTML = ids.map(id => '<li>' + byId[id].n + ' <span class="code">' + id + '</span></li>').join('');
-  $('payTotal').textContent = fmt(PRICE[n]);
+  $('payTotal').textContent = fmt(priceOf(n));
   $('acct').innerHTML = PAY.bank + '<br><span class="no" id="accNo">' + PAY.show + '</span><br>' + PAY.name + '<br><button class="copy" id="copyBtn" type="button">คัดลอกเลขบัญชี</button>';
   $('copyBtn').onclick = () => { navigator.clipboard && navigator.clipboard.writeText(PAY.no).then(() => $('copyBtn').textContent = '✓ คัดลอกแล้ว'); };
-  $('paySend').dataset.qr = ORDER_HEAD + ' ' + n + ' เพลง (' + fmt(PRICE[n]) + ')\n' + ids.join(', ');
-  $('paySend').href = lineMsg(ORDER_HEAD + ' ' + n + ' เพลง\n(ชำระ ' + fmt(PRICE[n]) + ')\n\n' + ids.map(id => id + ': ' + byId[id].n).join('\n') + (srcLine ? '\n' + srcLine : ''));
+  $('paySend').dataset.qr = ORDER_HEAD + ' ' + n + ' เพลง (' + fmt(priceOf(n)) + ')' + nyTag + '\n' + ids.join(', ');
+  $('paySend').href = lineMsg(ORDER_HEAD + ' ' + n + ' เพลง\n(ชำระ ' + fmt(priceOf(n)) + ')' + nyTag + '\n\n' + ids.map(id => id + ': ' + byId[id].n).join('\n') + (srcLine ? '\n' + srcLine : ''));
   $('payModal').classList.add('open');
 }
 $('payBack').onclick = () => $('payModal').classList.remove('open');
