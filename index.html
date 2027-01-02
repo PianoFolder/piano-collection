@@ -215,6 +215,23 @@ body.has-tray .fab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 [data-ny][hidden],[data-ny-off][hidden]{display:none!important}
 .nybar{display:block;background:#FFF8E6;border-bottom:1px solid #F2D48A;color:#1D2B46;text-align:center;padding:10px 16px;font-size:.95em;line-height:1.6}
 .nybar b{color:#8A6A1F}.nybar span,.nyp span{white-space:nowrap}
+/* ผลงานนักเรียน */
+.rv-clip{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:16px;overflow:hidden;background:#1D2B46}
+button.rv-clip{cursor:pointer}
+.rv-clip img,.rv-clip iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.rv-clip .pl{position:absolute;inset:0;display:grid;place-items:center}
+.rv-clip .pl span{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 6px 16px rgb(29 43 70 / .35)}
+.rv-tall{aspect-ratio:9/16}
+.rv-tall video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rv-row{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x proximity;padding:.2rem 0 1rem;margin-top:1.6rem;-webkit-overflow-scrolling:touch}
+.rv-row figure{flex:0 0 min(39vw,210px);margin:0;scroll-snap-align:start}
+.rv-row figure:first-child{margin-left:auto}.rv-row figure:last-child{margin-right:auto}
+.rv-row figcaption{margin-top:.55rem;font-size:1rem;line-height:1.5}
+.rv-row figcaption b{display:block}
+.rv-row .pl span{width:52px;height:52px}
+.works{max-width:960px;margin:30px auto 0;padding:0 16px}
+.works h2{font-size:1.05em;color:#1D2B46;border-left:4px solid #C99532;padding-left:11px}
+.works .rv-row{margin-top:14px}.works figcaption{color:#1D2B46;font-size:.92em}
 </style>
 </head>
 <body>
@@ -255,6 +272,18 @@ body.has-tray .fab{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 <div class="play"><svg viewBox="0 0 68 48"><path d="M66.5 7.7a8 8 0 0 0-5.6-5.7C56 .6 34 .6 34 .6s-22 0-26.9 1.4a8 8 0 0 0-5.6 5.7A83 83 0 0 0 .1 24a83 83 0 0 0 1.4 16.3 8 8 0 0 0 5.6 5.7C12 47.4 34 47.4 34 47.4s22 0 26.9-1.4a8 8 0 0 0 5.6-5.7A83 83 0 0 0 67.9 24a83 83 0 0 0-1.4-16.3z" fill="#f00"/><path d="M27 34.5 45 24 27 13.5z" fill="#fff"/></svg></div>
 </div>
 <p class="vcap">กดปุ่มเล่นเพื่อดูว่าคอร์สนี้หน้าตาเป็นยังไง เรียนยังไง</p>
+</section>
+
+<section class="works">
+<h2>ฟังนักเรียนเล่น</h2>
+<div class="rv-row" tabindex="0" role="region" aria-label="คลิปนักเรียน เลื่อนดูได้">
+      <figure><div class="rv-clip rv-tall" data-fb="https://www.facebook.com/reel/2309644459789771/" data-title="พี่หลี เล่น Endless Rain"><img src="/courses/reviews/lee-clip.jpg" alt="พี่หลี กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>พี่หลี</b>Endless Rain</figcaption></figure>
+      <figure><div class="rv-clip rv-tall" data-fb="https://www.facebook.com/reel/456658867395622/" data-title="พี่โจ้ เล่น Kiss the Rain"><img src="/courses/reviews/jo.jpg" alt="พี่โจ้ กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>พี่โจ้</b>Kiss the Rain</figcaption></figure>
+      <figure><div class="rv-clip rv-tall" data-mp4="/courses/reviews/pum.mp4" data-title="คุณปุ้ม เล่น พระจันทร์แทนใจ"><img src="/courses/reviews/pum.jpg" alt="คุณปุ้ม กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>คุณปุ้ม</b>พระจันทร์แทนใจ</figcaption></figure>
+      <figure><div class="rv-clip rv-tall" data-fb="https://www.facebook.com/reel/1075441701659658/" data-title="พี่นุ้ย เล่น แสนรัก"><img src="/courses/reviews/nui.jpg" alt="พี่นุ้ย กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>พี่นุ้ย</b>แสนรัก</figcaption></figure>
+      <figure><div class="rv-clip rv-tall" data-fb="https://www.facebook.com/reel/1182877533173904/" data-title="คุณจิ๊ป เล่น ความรัก"><img src="/courses/reviews/jeep.jpg" alt="คุณจิ๊ป กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>คุณจิ๊ป</b>ความรัก</figcaption></figure>
+      <figure><div class="rv-clip rv-tall" data-fb="https://www.facebook.com/reel/2119851518563861/" data-title="คุณแฟล็ก เล่น ลม"><img src="/courses/reviews/flag.jpg" alt="คุณแฟล็ก กำลังเล่นเปียโน" loading="lazy"></div><figcaption><b>คุณแฟล็ก</b>ลม</figcaption></figure>
+    </div>
 </section>
 
 <section class="pack">
@@ -548,7 +577,7 @@ function render(){
   const m = t.match(/lv\.?\s*(\d)/);
   const hit = s => !t || (m ? band(s.lv) === +m[1] : (s.n+' '+s.a+' '+s.id+' '+s.c).toLowerCase().includes(t));
   const list = SONGS.filter(s => (!lvF || band(s.lv) === lvF) && (catF==='all' || s.c===catF) && hit(s));
-  ['.levels','.preview','.pack'].forEach(sel => { const el = document.querySelector(sel); if (el) el.style.display = raw ? 'none' : ''; });
+  ['.levels','.preview','.works','.pack'].forEach(sel => { const el = document.querySelector(sel); if (el) el.style.display = raw ? 'none' : ''; });
   $('smsg').textContent = raw && list.length ? 'พบ ' + list.length + ' เพลง' : ''; $('smsg').className = raw && list.length ? 'smsg-found' : '';
   $('ltitle').textContent = (lvF || catF!=='all' || raw) ? 'พบ ' + list.length + ' เพลง' : 'รายการเพลงทั้งหมด (' + SONGS.length + ' เพลง)';
   $('grid').innerHTML = list.map(s => {
@@ -865,6 +894,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !box.hidden) close(); });
 })();
 
+/* คลิปนักเรียน: data-fb = ลิงก์วิดีโอบนเพจ, data-mp4 = ไฟล์ในเว็บ กดแล้วค่อยโหลด */
+document.querySelectorAll('[data-fb],[data-mp4]').forEach(d => {
+  const t = d.dataset.title, b = document.createElement('button');
+  b.type = 'button'; b.className = d.className; b.setAttribute('aria-label', 'เล่นคลิป ' + t);
+  b.innerHTML = d.innerHTML + '<span class="pl"><span><svg width="26" height="26" viewBox="0 0 24 24" fill="#1D2B46" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span></span>';
+  b.addEventListener('click', () => {
+    d.innerHTML = d.dataset.mp4
+      ? '<video src="' + d.dataset.mp4 + '" controls autoplay playsinline title="' + t + '"></video>'
+      : '<iframe src="https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(d.dataset.fb) + '&show_text=false&autoplay=true" title="' + t + '" scrolling="no" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+    b.replaceWith(d);
+  });
+  d.replaceWith(b);
+});
 </script>
 </body>
 </html>
